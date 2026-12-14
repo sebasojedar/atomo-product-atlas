@@ -175,3 +175,13 @@
   --color-estado-implementado: var(--estado-implementado);
   --color-estado-implementado-fg: var(--estado-implementado-fg);
 }
+
+.google-sign-in {
+  background: #fff;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 10px;
+  padding-inline: 12px;
+}

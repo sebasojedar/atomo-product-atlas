@@ -1,13 +1,9 @@
-export const TIPOS = ["Skill", "Dashboard", "Plantilla", "Herramienta", "Base de datos", "Agente"] as const;
-export const AREAS = ["Finanzas", "Legal", "AI", "Investor Relations", "Branding", "Talento", "Inversión"] as const;
-export const TALLAS = ["S", "M", "L", "XL"] as const;
-export const ESTADOS = ["Propuesto", "En desarrollo", "MVP entregado", "Implementado"] as const;
+import { z } from "zod";
 
-export type Tipo = (typeof TIPOS)[number];
-export type Area = (typeof AREAS)[number];
-export type Talla = (typeof TALLAS)[number];
-export type Estado = (typeof ESTADOS)[number];
-
+export type Tipo = string;
+export type Area = string;
+export type Talla = string;
+export type Estado = string;
 export interface Producto {
   id: string;
   nombre: string;
@@ -15,36 +11,22 @@ export interface Producto {
   area: Area;
   talla: Talla;
   estado: Estado;
-  dueno: string;
   enlace: string;
   descripcion: string;
   usuarios: string;
 }
-
-export const SEED: Producto[] = [
-  { id: "seed-1", nombre: "Reembolsos", tipo: "Skill", area: "Finanzas", talla: "S", estado: "Implementado", dueno: "Finanzas", enlace: "https://claude.ai/customize/skills/id/plugin_01FWAQeymp7KtYpJMN7eMpBp", descripcion: "Registra un gasto a partir de la foto del recibo.", usuarios: "" },
-  { id: "seed-2", nombre: "Dashboard CFO", tipo: "Dashboard", area: "Finanzas", talla: "M", estado: "En desarrollo", dueno: "Finanzas", enlace: "", descripcion: "Monitoreo de caja.", usuarios: "" },
-  { id: "seed-3", nombre: "CRM", tipo: "Herramienta", area: "Investor Relations", talla: "M", estado: "En desarrollo", dueno: "Investor Relations", enlace: "", descripcion: "CRM de inversionistas.", usuarios: "" },
-  { id: "seed-4", nombre: "Agente pre-DD", tipo: "Agente", area: "Inversión", talla: "XL", estado: "MVP entregado", dueno: "Inversión", enlace: "", descripcion: "Perfila targets y genera memos y valoración.", usuarios: "" },
-  { id: "seed-5", nombre: "Modelo de datos", tipo: "Base de datos", area: "AI", talla: "XL", estado: "Implementado", dueno: "AI", enlace: "", descripcion: "98 entidades en Notion.", usuarios: "" },
-];
-
-const KEY = "atomo-catalogo-v1";
-
-export function cargarProductos(): Producto[] {
-  try {
-    const raw = window.localStorage.getItem(KEY);
-    if (!raw) return SEED;
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Producto[]) : SEED;
-  } catch {
-    return SEED;
-  }
-}
-
-export function guardarProductos(list: Producto[]) {
-  window.localStorage.setItem(KEY, JSON.stringify(list));
-}
+export interface OpcionesCatalogo { tipos: string[]; areas: string[]; tallas: string[]; estados: string[] }
+export type CatalogoResultado = { productos: Producto[]; opciones: OpcionesCatalogo; error: string | null; acceso: boolean };
+export const productoInput = z.object({
+  nombre: z.string().trim().min(1).max(2000), tipo: z.string().max(100),
+  area: z.string().max(100), talla: z.string().max(100), estado: z.string().max(100),
+  enlace: z.union([z.literal(""), z.url().refine((s) => /^https?:\/\//i.test(s), "Usa un enlace http o https")]),
+  descripcion: z.string().max(2000), usuarios: z.string().max(2000),
+  confirmarParecidos: z.boolean().default(false),
+});
+export type NuevoProducto = z.input<typeof productoInput>;
+export const mostrarTipo = (tipo: string) => tipo === "Datos" ? "Base de datos" : tipo;
+export const tipoNotion = (tipo: string) => tipo === "Base de datos" ? "Datos" : tipo;
 
 export function normalizar(s: string): string {
   return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

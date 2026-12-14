@@ -30,5 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Catalog app
-- Product data lives in localStorage via src/lib/catalog.ts (user asked: no backend for now); similarity rule `nombresParecidos` is tested in src/test/catalog.test.ts.
+- Notion calls live in notion.server.ts, exposed only by validated server functions; keep connector credentials server-only to protect the workspace.
+- Only the explicitly approved Notion database and its data source may be queried or receive new pages; never accept destination IDs from clients.
+- Map Notion properties in notion-mapping.ts and derive options from its schema; never fall back to localStorage or demo rows.
+- Catalog Query owns loading/refetch/mutation invalidation; similarity is checked locally and against fresh Notion rows before creation.
 - Filters and search text live in the URL search params of `/`.
+
+- Protected catalog routes live under _authenticated; every Notion server function verifies the account and confirmed email against the server-owned allowlist before any provider call.
+- Lovable Cloud handles individual accounts only; product rows remain in Notion. Clear Query state before signing out so private catalog data cannot survive logout.
