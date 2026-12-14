@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Catalog app
+- Product data lives in localStorage via src/lib/catalog.ts (user asked: no backend for now); similarity rule `nombresParecidos` is tested in src/test/catalog.test.ts.
+- Filters and search text live in the URL search params of `/`.

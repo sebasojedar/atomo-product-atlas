@@ -1,0 +1,13 @@
+import { describe, expect, it } from "vitest";
+import { buscarParecidos, nombresParecidos, SEED } from "../lib/catalog";
+
+describe("aviso de nombre parecido", () => {
+  it("detecta mayúsculas, acentos y erratas", () => {
+    expect(nombresParecidos("reembolso", "Reembolsos")).toBe(true);
+    expect(nombresParecidos("Dashbord CFO", "Dashboard CFO")).toBe(true);
+    expect(nombresParecidos("modelo de dátos", "Modelo de datos")).toBe(true);
+  });
+  it("no avisa con nombres distintos", () => {
+    expect(buscarParecidos("Contratos legales", SEED)).toHaveLength(0);
+  });
+});
