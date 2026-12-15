@@ -104,14 +104,14 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-2">
             <div className="h-7 w-7 shrink-0 rounded-md bg-primary" aria-hidden />
-            <h1 className="text-lg font-semibold tracking-tight">Atomo · Catálogo de productos</h1>
+            <h1 className="whitespace-nowrap text-lg font-semibold tracking-tight">Atomo · Catálogo de productos</h1>
           </div>
-          <div className="flex gap-2">
-            <Button variant="ghost" disabled={salida.isPending} onClick={() => salida.mutate()}>Salir</Button>
-            <div className="relative min-w-0 flex-1 sm:w-72">
+          <div className="flex min-w-0 gap-2">
+            <Button variant="ghost" className="shrink-0" disabled={salida.isPending} onClick={() => salida.mutate()}>Salir</Button>
+            <div className="relative min-w-0 flex-1 lg:w-72 lg:flex-none">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 aria-label="Buscar productos"
@@ -121,7 +121,7 @@ function Index() {
                 onChange={(e) => setFiltro("q", e.target.value || undefined)}
               />
             </div>
-            <Button variant="outline" disabled={query.isFetching} onClick={() => { setSeleccion(null); void query.refetch(); }} aria-label="Actualizar"><RefreshCw className={cn("h-4 w-4", query.isFetching && "animate-spin")} /><span className="hidden sm:inline">{query.isFetching ? "Actualizando…" : "Actualizar"}</span></Button>
+            <Button variant="outline" className="shrink-0" disabled={query.isFetching} onClick={() => { setSeleccion(null); void query.refetch(); }} aria-label="Actualizar"><RefreshCw className={cn("h-4 w-4", query.isFetching && "animate-spin")} /><span className="hidden sm:inline">{query.isFetching ? "Actualizando…" : "Actualizar"}</span></Button>
             <Button aria-label="Registrar producto" disabled={!!error || query.isFetching} onClick={() => setFormAbierto(true)} className="shrink-0">
               <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Registrar producto</span>
             </Button>
